@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: buss
+  labels:
+    app: purplebus
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: purplebus
+  template:
+    metadata:
+      labels:
+        app: purplebus
+    spec:
+      containers:
+        - name: bust
+          image: bus
+          ports:
+            - containerPort: 80

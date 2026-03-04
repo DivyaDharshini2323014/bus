@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurpleBus - Online Bus Ticket Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md py-4 px-10 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-red-600 font-bold text-xl">Rbus</div>
+    <div class="space-x-6 text-gray-600 font-medium">
+        <a href="index.html" class="text-red-600 border-b-2 border-red-600 pb-1">Home</a>
+        <a href="buses.html" class="hover:text-red-500">Buses</a>
+        <a href="bookings.html" class="hover:text-red-500">Bookings</a>
+        <a href="account.html" class="hover:text-red-500">Account</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative h-[450px] bg-cover bg-center flex flex-col items-center justify-center text-white text-center px-4"
+style="background-image: linear-gradient(rgba(230, 230, 250, 0.6), rgba(230, 230, 250, 0.6)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1470&q=80');">
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-10">India's No. 1 Online Bus Ticket Booking Site</h1>
+
+    <!-- Search Container -->
+    <div class="bg-white rounded-3xl shadow-xl flex flex-col md:flex-row items-center w-full max-w-5xl overflow-hidden">
+
+        <!-- From -->
+        <div class="flex-1 flex items-center px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <i class="fa-solid fa-bus text-gray-400 mr-4 text-xl"></i>
+            <div class="text-left w-full">
+                <label class="block text-xs text-gray-400 uppercase font-bold">From</label>
+                <select class="w-full text-gray-800 outline-none font-semibold bg-transparent">
+                    <option value="">Select Source</option>
+                    <option value="chennai">Chennai</option>
+                    <option value="bangalore">Bangalore</option>
+                    <option value="madurai">Madurai</option>
+                    <option value="coimbatore">Coimbatore</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- To -->
+        <div class="flex-1 flex items-center px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <i class="fa-solid fa-bus text-gray-400 mr-4 text-xl rotate-180"></i>
+            <div class="text-left w-full">
+                <label class="block text-xs text-gray-400 uppercase font-bold">To</label>
+                <select class="w-full text-gray-800 outline-none font-semibold bg-transparent">
+                    <option value="">Select Destination</option>
+                    <option value="chennai">Chennai</option>
+                    <option value="bangalore">Bangalore</option>
+                    <option value="madurai">Madurai</option>
+                    <option value="coimbatore">Coimbatore</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Date -->
+        <div class="flex-1 flex items-center px-6 py-5 border-b md:border-b-0 md:border-r border-gray-200">
+            <i class="fa-regular fa-calendar text-gray-400 mr-4 text-xl"></i>
+            <div class="text-left w-full">
+                <label class="block text-xs text-gray-400 uppercase font-bold">Date</label>
+                <input type="date" class="w-full text-gray-800 outline-none font-semibold cursor-pointer bg-transparent">
+            </div>
+        </div>
+
+        <!-- Search Button -->
+        <div class="flex-1 flex items-center justify-center px-6 py-5">
+            <button onclick="window.location.href='buses.html'"
+            class="bg-[#d84e55] hover:bg-[#b03d42] text-white text-xl font-bold px-12 py-5 transition-all w-full md:w-auto rounded-full">
+                SEARCH BUSES
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Optional: Featured or Info Section -->
+<section class="py-16 text-center">
+    <h2 class="text-3xl font-bold mb-6">Why Choose PurpleBus?</h2>
+    <p class="max-w-2xl mx-auto text-gray-700">Fast booking, verified buses, easy cancellations, and the best prices guaranteed. Travel smart with PurpleBus!</p>
+</section>
+
+<!-- Footer -->
+<footer class="bg-red-600 text-white text-center py-6 mt-10">
+    &copy; 2026 PurpleBus. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md py-4 px-10 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-red-600 font-bold text-xl">Rbus<div>
+    <div class="space-x-6 text-gray-600 font-medium">
+        <a href="index.html" class="text-red-600 border-b-2 border-red-600 pb-1">Home</a>
+        <a href="buses.html" class="hover:text-red-500">Buses</a>
+        <a href="bookings.html" class="hover:text-red-500">Bookings</a>
+        <a href="account.html" class="hover:text-red-500">Account</a>
+    </div>
+</nav>
+<!-- Booking Content Here -->
+
+<script>
+    let history = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+
+    if(history.length > 0){
+
+        document.getElementById("noBooking").classList.add("hidden");
+        let bookingList = document.getElementById("bookingList");
+        bookingList.classList.remove("hidden");
+
+        history.forEach(item => {
+
+            bookingList.innerHTML += `
+            <div class="bg-white p-6 rounded-xl shadow flex justify-between">
+                <div>
+                    <h3 class="font-bold">Seats: ${item.seats.join(", ")}</h3>
+                    <p class="text-gray-500 text-sm">Date: ${item.date}</p>
+                </div>
+                <span class="text-green-600 font-bold">₹${item.amount}</span>
+            </div>
+            `;
+        });
+
+    }
+</script>
+<script>
+const links = document.querySelectorAll(".nav-link");
+
+links.forEach(link => {
+    if(link.href === window.location.href){
+        link.style.color = "#6C2BD9";
+        link.style.fontWeight = "bold";
+    }
+});
+</script>
+</body>
+
+<div class="max-w-4xl mx-auto mt-10">
+
+    <!-- No Bookings Template -->
+    <div id="noBooking" class="bg-white p-10 rounded-xl shadow text-center">
+        <i class="fa-solid fa-ticket text-5xl text-gray-300 mb-4"></i>
+        <h2 class="text-2xl font-bold text-gray-700">No trips booked yet</h2>
+        <p class="text-gray-500 mt-2">Looks like you haven’t planned any journey.</p>
+        <a href="index.html" 
+           class="inline-block mt-6 bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600">
+           Book Now
+        </a>
+    </div>
+
+    <!-- Booking History Template -->
+    <div id="bookingList" class="hidden space-y-4">
+
+        <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
+            <div>
+                <h3 class="font-bold text-lg">Chennai → Bangalore</h3>
+                <p class="text-gray-500 text-sm">Travel Date: 05 Mar 2026</p>
+            </div>
+            <span class="text-green-600 font-bold">Confirmed</span>
+        </div>
+
+    </div>
+
+</div>
+<script>
+let bookingHistory = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+
+let bookingList = document.getElementById("bookingList");
+
+if(bookingHistory.length > 0){
+
+    bookingHistory.forEach(item => {
+
+        bookingList.innerHTML += `
+        <div class="bg-white p-6 rounded-xl shadow mb-4 flex justify-between">
+            <div>
+                <h3 class="font-bold">Seats: ${item.seats.join(", ")}</h3>
+                <p>Date: ${item.date}</p>
+            </div>
+            <span>₹${item.amount}</span>
+        </div>
+        `;
+    });
+
+}else{
+    bookingList.innerHTML = "<p>No bookings yet</p>";
+}
+</script>
+
+
+</body>
+</html>

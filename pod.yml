@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+  labels:
+    project: dotpick
+spec:
+  containers:
+    - name: dot
+      image: game
+      ports:
+        - containerPort: 5000

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Seats</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md py-4 px-10 flex justify-between items-center">
+    
+    <h1 class="text-xl font-bold text-red-600">
+        <a href="index.html">DivyaBus</a>
+    </h1>
+
+    <div class="space-x-6 text-gray-600 font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="buses.html" class="nav-link">Buses</a>
+        <a href="bookings.html" class="nav-link">Bookings</a>
+        <a href="account.html" class="nav-link">Account</a>
+    </div>
+
+</nav>
+<div class="max-w-4xl mx-auto mt-10 flex gap-10">
+
+    <!-- Seat Layout -->
+    <div class="bg-white p-8 rounded-xl shadow">
+
+        <h2 class="text-lg font-bold mb-6">Select Your Seats</h2>
+
+        <!-- Driver -->
+        <div class="text-right mb-4 text-gray-400">🧑‍✈ Driver</div>
+
+        <!-- Seat Grid -->
+        <div class="grid grid-cols-4 gap-4" id="seatContainer">
+        </div>
+
+    </div>
+
+    <!-- Price Section -->
+    <div class="bg-white p-8 rounded-xl shadow w-64">
+        <h2 class="text-lg font-bold mb-4">Booking Summary</h2>
+
+        <p>Selected Seats:</p>
+        <p id="selectedSeats" class="font-bold text-red-500 mb-4">None</p>
+
+        <p>Total Price:</p>
+        <p id="totalPrice" class="text-2xl font-bold">₹0</p>
+
+        <button onclick="goToPayment()" 
+class="mt-6 w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600">
+    Proceed to Payment
+</button>    </div>
+
+</div>
+
+<script>
+
+let seatContainer = document.getElementById("seatContainer");
+let selectedSeatsDisplay = document.getElementById("selectedSeats");
+let totalPriceDisplay = document.getElementById("totalPrice");
+
+let seatPrice = 500; 
+let selectedSeats = [];
+
+// Generate 24 seats
+for(let i=1; i<=24; i++){
+
+    let seat = document.createElement("div");
+    seat.innerText = i;
+    seat.className = "bg-gray-300 text-center p-3 rounded cursor-pointer hover:bg-green-400";
+    
+    seat.addEventListener("click", function(){
+
+        if(seat.classList.contains("bg-green-500")){
+            seat.classList.remove("bg-green-500");
+            seat.classList.add("bg-gray-300");
+            selectedSeats = selectedSeats.filter(s => s != i);
+        } else {
+            seat.classList.remove("bg-gray-300");
+            seat.classList.add("bg-green-500");
+            selectedSeats.push(i);
+        }
+
+        updateSummary();
+    });
+
+    seatContainer.appendChild(seat);
+}
+
+function updateSummary(){
+    if(selectedSeats.length === 0){
+        selectedSeatsDisplay.innerText = "None";
+    } else {
+        selectedSeatsDisplay.innerText = selectedSeats.join(", ");
+    }
+
+    totalPriceDisplay.innerText = "₹" + (selectedSeats.length * seatPrice);
+}
+function goToPayment(){
+
+    if(selectedSeats.length === 0){
+        alert("Please select at least one seat!");
+        return;
+    }
+
+    localStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
+    localStorage.setItem("totalAmount", selectedSeats.length * seatPrice);
+
+    window.location.href = "payment.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PurpleBus - My Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md py-4 px-10 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-red-600 font-bold text-xl">PurpleBus</div>
+    <div class="space-x-6 text-gray-600 font-medium">
+        <a href="index.html" class="hover:text-red-500">Home</a>
+        <a href="buses.html" class="hover:text-red-500">Buses</a>
+        <a href="bookings.html" class="hover:text-red-500">Bookings</a>
+        <a href="account.html" class="text-red-600 border-b-2 border-red-600 pb-1">Account</a>
+    </div>
+</nav>
+
+<!-- Account Section -->
+<section class="flex justify-center items-center py-16 px-4">
+
+    <div class="bg-white shadow-xl rounded-3xl w-full max-w-4xl p-10">
+
+        <div class="flex flex-col md:flex-row items-center gap-10">
+
+            <!-- Profile Image -->
+            <div class="text-center">
+                <div class="w-32 h-32 bg-red-100 rounded-full flex items-center justify-center mx-auto">
+                    <i class="fa-solid fa-user text-red-500 text-5xl"></i>
+                </div>
+                <h2 class="mt-4 text-xl font-bold">Divya</h2>
+                <p class="text-gray-500">PurpleBus Member</p>
+            </div>
+
+            <!-- Account Details -->
+            <div class="flex-1">
+
+                <h2 class="text-2xl font-bold mb-6">My Account Details</h2>
+
+                <div class="grid md:grid-cols-2 gap-6">
+
+                    <div>
+                        <label class="text-gray-500 text-sm">Full Name</label>
+                        <input type="text" value="Divya" class="w-full mt-1 border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-500 text-sm">Email</label>
+                        <input type="email" value="divya@email.com" class="w-full mt-1 border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-500 text-sm">Phone Number</label>
+                        <input type="text" value="9876543210" class="w-full mt-1 border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-500 text-sm">Password</label>
+                        <input type="password" value="password123" class="w-full mt-1 border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-8 flex gap-4">
+                    <button class="bg-[#d84e55] hover:bg-[#b03d42] text-white px-6 py-2 rounded-full font-semibold">
+                        Update Profile
+                    </button>
+                    <button class="bg-gray-200 hover:bg-gray-300 px-6 py-2 rounded-full font-semibold">
+                        Logout
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="bg-red-600 text-white text-center py-6 mt-10">
+    &copy; 2026 PurpleBus. All Rights Reserved.
+</footer>
+
+</body>
+</html>
